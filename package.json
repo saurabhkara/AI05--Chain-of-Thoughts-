@@ -1,0 +1,24 @@
+{
+  "name": "5-chain-of-thought",
+  "version": "1.0.0",
+  "description": "Chain of Thoughts",
+  "homepage": "https://github.com/saurabhkara/AI05--Chain-of-Thoughts-#readme",
+  "bugs": {
+    "url": "https://github.com/saurabhkara/AI05--Chain-of-Thoughts-/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saurabhkara/AI05--Chain-of-Thoughts-.git"
+  },
+  "license": "ISC",
+  "author": "saurabh",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "openai": "^7.74.1"
+  }
+}
