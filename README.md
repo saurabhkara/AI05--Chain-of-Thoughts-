@@ -1,1 +1,1 @@
-# AI05--Chain-of-Thoughts-
+# AI05--Chain-of-Thoughts
