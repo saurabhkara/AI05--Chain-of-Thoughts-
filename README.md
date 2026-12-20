@@ -105,6 +105,125 @@ Through this project, I am learning:
 4. How breaking complex problems into smaller steps can help solve them.
 5. How prompting techniques can improve interactions with LLMs.
 
+
+## Understanding My System Prompt
+
+In this project, I have created a system prompt to instruct the LLM to process user questions in two stages:
+
+1. Thinking
+2. Answer
+
+The objective is to experiment with how we can control the response structure of an LLM using system instructions.
+
+### My System Prompt
+
+```javascript
+const messages = [
+  {
+    role: 'system',
+    content: `You are a helpful assistant. You help users
+    with their questions and provide solutions.
+
+    You work in two steps:
+    1. Thinking
+    2. Answer
+
+    Work step by step and provide the final response
+    after the thinking phase.
+
+    Always follow this response format:
+
+    If you are in the thinking step:
+    Return your response in this format:
+    <thinking>Brief approach or explanation</thinking>
+
+    Do not provide the final answer in the thinking step.
+    Do not use the <answer> tag in thinking mode.
+
+    If you are in the answer step:
+    Return your response in this format:
+    <answer>Final answer</answer>`
+  }
+];
+```
+
+### Understanding How It Works
+
+Let's understand what each instruction does.
+
+**1. Defining the Assistant's Role**
+
+```text
+You are a helpful assistant. You help users
+with their questions and provide solutions.
+```
+
+Here, we define the behaviour and purpose of our AI assistant.
+
+We instruct the LLM to behave like a helpful assistant whose responsibility is to understand user questions and provide useful solutions.
+
+**2. Defining Two Steps**
+
+```text
+You work in two steps:
+1. Thinking
+2. Answer
+```
+
+Here, we instruct the LLM to structure its response into two stages.
+
+- Thinking: Provide a brief explanation of the approach or relevant considerations.
+- Answer: Provide the final response to the user's question.
+
+**3. Defining the Thinking Format**
+
+```text
+<thinking>Brief approach or explanation</thinking>
+```
+
+We use the `<thinking>` tag to identify the explanation or approach section.
+
+This makes it easier for our application to identify different parts of the response.
+
+**4. Defining the Answer Format**
+
+```text
+<answer>Final answer</answer>
+```
+
+We use the `<answer>` tag to identify the final response.
+
+This creates a structured response that we can potentially parse and display separately in our application.
+
+### Why Did I Use XML-Style Tags?
+
+You might wonder why we are using tags such as:
+
+- `<thinking>`
+- `</thinking>`
+- `<answer>`
+- `</answer>`
+
+These tags help us define a consistent response structure.
+
+Instead of receiving an unstructured response, we are instructing the LLM to follow a particular format.
+
+Our application can then identify these tags and process the response accordingly.
+
+**Important:** These are custom text markers, not special JavaScript or LLM commands. The model may not always follow the requested format, so applications should validate the output.
+
+Also, the `<thinking>` section should be treated as a brief, user-facing explanation rather than the model's private internal reasoning.
+
+### What I Learned
+
+Through this experiment, I learned:
+
+1. How system prompts influence LLM behaviour.
+2. How to define multiple instructions inside a system prompt.
+3. How to guide an LLM towards a structured response.
+4. How custom XML-style tags can help organise AI responses.
+5. How prompt engineering can be used to control the format of LLM output.
+
 ## How to Run the Project
 
 Follow these steps to run the project locally.
